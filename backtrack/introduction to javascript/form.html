@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login...</title>
+    <style>
+        body {
+            background-color: rgb(75, 0, 90);
+            color: white;
+        }
+    
+
+    </style>
+    
+</head>
+<body>
+    <h2>Login to Shoplex</h2>
+    <form action = "#" id="user_input">
+        <label for ="name">Name:</label>
+        <input type="text" name="name" id="name">
+        <label for ="email">email:</label>
+        <input type="email" name="email" id="email">
+        <label for ="password">Password:</label>
+        <input type="password" name="password" id="password">
+        <button type="submit">Login</button>
+    </form>
+
+    <h3>Submitted Information</h3>
+    <p id="output"></p>
+    
+
+    <script>
+        // Lets get the necessary tags
+        const form = document.getElementById('user_input');
+        const output = document.getElementById('output');
+
+        form.addEventListener('submit', ()=>{
+            event.preventDefault();
+            // Variables to store user input
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const password = document.getElementById('password');
+
+            output.innerHTML = `Name: ${name} <br>
+            Email: ${email} <br>
+            Password: ${password}` <br>
+        })
+
+    </script>
+</body>
+</html>

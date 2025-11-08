@@ -1,0 +1,20 @@
+div{
+
+    color:crimson;
+}
+div h1{
+    text-decoration: underline;
+    text-align: center;
+    text-transform: uppercase;
+}
+div p{
+    font-size: large;
+}
+div h3{
+    text-decoration: underline;
+    text-transform: uppercase;
+    text-align: center;
+}
+div p{
+    text-align: center;
+}

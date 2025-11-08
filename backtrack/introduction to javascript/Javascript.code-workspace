@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": "../../Desktop/Javascript"
+		},
+		{
+			"path": "."
+		},
+		{
+			"path": "../javascript"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "introduction to javascript"
+	}
+}

@@ -1,0 +1,14 @@
+CLASSWORK 1
+Creating a simple library system
+Objective: Demonstrate basic inheritance and method overriding.
+    Task: Create a LibraryItem class with attributes like title, author, and year. Then create two subclasses, Book and Magazine
+    that inherit from LibraryItem. Each subclass should have a method to display specific details, and the Magazine class should override a method from LibraryItem to include an additional attribute issue_number
+
+CLASSWORK 2
+Employee Management System
+Objective: Practice constructor inheritance and method extension.
+    Task: Create a a parent Employee with attributes like name, age, and position, Then create two subclasses: FullTimeEmployee and PartTimeEmployee. Each subclass should have additional attributes such as salary for full-time employees and hourly_rate for part-time employees. Use the super() function to initialize attributes from the parent class.
+
+
+
+in js find out how to do the delete key in the calculator

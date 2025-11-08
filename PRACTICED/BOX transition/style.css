@@ -1,0 +1,16 @@
+div{
+    width: 100px;
+    height: 100px;
+    background-color: cornflowerblue;
+    border: 2px solid black;
+    transition-duration: 2s;
+    transition-timing-function:ease-in-out 
+    /* easein or step(3) can be used */
+}
+div:hover{
+    background-color: red;
+}
+div:active{
+    background-color: pink;
+
+}

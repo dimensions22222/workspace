@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platformer Shooting Game</title>
+    <style>
+        canvas {
+            background-color: lightblue;
+            display: block;
+            margin: 0 auto;
+        }
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <h1>Platformer Shooting Game</h1>
+    <canvas id="gameCanvas" width="800" height="400"></canvas>
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+// Player properties
+const player = {
+    x: 50,
+    y: 350,
+    width: 50,
+    height: 50,
+    speed: 5,
+    dy: 0,
+    gravity: 0.5,
+    jumping: false,
+    color: 'green'
+};
+
+// Bullet properties
+const bullets = [];
+const bulletSpeed = 7;
+
+// Platforms
+const platforms = [
+    { x: 0, y: 390, width: 800, height: 10 }
+];
+
+// Key press states
+const keys = {
+    left: false,
+    right: false,
+    up: false,
+    shoot: false
+};
+
+// Event listeners for keypresses
+document.addEventListener('keydown', (e) => {
+    if (e.code === 'ArrowLeft') keys.left = true;
+    if (e.code === 'ArrowRight') keys.right = true;
+    if (e.code === 'Space' || e.code === 'ArrowUp') keys.up = true;
+    if (e.code === 'KeyZ') keys.shoot = true;
+});
+
+document.addEventListener('keyup', (e) => {
+    if (e.code === 'ArrowLeft') keys.left = false;
+    if (e.code === 'ArrowRight') keys.right = false;
+    if (e.code === 'Space' || e.code === 'ArrowUp') keys.up = false;
+    if (e.code === 'KeyZ') keys.shoot = false;
+});
+
+// Player movement and gravity
+function movePlayer() {
+    if (keys.left) player.x -= player.speed;
+    if (keys.right) player.x += player.speed;
+    if (keys.up && !player.jumping) {
+        player.jumping = true;
+        player.dy = -10; // Jump strength
+    }
+
+    player.dy += player.gravity; // Apply gravity
+    player.y += player.dy; // Apply velocity
+
+    // Floor collision
+    platforms.forEach(platform => {
+        if (
+            player.y + player.height >= platform.y &&
+            player.x + player.width >= platform.x &&
+            player.x <= platform.x + platform.width
+        ) {
+            player.y = platform.y - player.height;
+            player.dy = 0;
+            player.jumping = false;
+        }
+    });
+}
+
+// Shoot bullets
+function shootBullet() {
+    if (keys.shoot) {
+        bullets.push({ x: player.x + player.width, y: player.y + player.height / 2, width: 10, height: 5 });
+        keys.shoot = false; // Prevent continuous shooting
+    }
+}
+
+// Move bullets
+function moveBullets() {
+    bullets.forEach((bullet, index) => {
+        bullet.x += bulletSpeed;
+        // Remove bullet if it goes off the screen
+        if (bullet.x > canvas.width) bullets.splice(index, 1);
+    });
+}
+
+// Draw the player
+function drawPlayer() {
+    ctx.fillStyle = player.color;
+    ctx.fillRect(player.x, player.y, player.width, player.height);
+}
+
+// Draw bullets
+function drawBullets() {
+    ctx.fillStyle = 'red';
+    bullets.forEach(bullet => {
+        ctx.fillRect(bullet.x, bullet.y, bullet.width, bullet.height);
+    });
+}
+
+// Draw platforms
+function drawPlatforms() {
+    ctx.fillStyle = 'brown';
+    platforms.forEach(platform => {
+        ctx.fillRect(platform.x, platform.y, platform.width, platform.height);
+    });
+}
+
+// Update game loop
+function update() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height); // Clear the canvas
+    movePlayer();
+    shootBullet();
+    moveBullets();
+    drawPlatforms();
+    drawPlayer();
+    drawBullets();
+    requestAnimationFrame(update); // Loop the update function
+}
+
+// Start the game loop
+update();
+    </script>
+</body>
+</html>

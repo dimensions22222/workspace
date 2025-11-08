@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+           body {
+            font-family: Arial, sans-serif;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #0c0114;
+        }
+        .screen{
+            background-color: rgb(59, 59, 59);
+        }
+        .table{
+            width: 300px;
+            height: 400px;
+            background-color: #10023d;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+        td{
+            color:white;
+            background-color:rgb(65, 0, 139) ;
+            border: 2px solid black;
+            padding: 8px;
+            text-align: center;
+            border-radius: 8px;
+        }
+        table tr td.keys:hover{
+            background-color: #150051;
+        }
+        table tr td.clear{
+           background-color: rgb(238, 67, 67);
+        }
+        table tr td.clear:hover{
+            background-color: rgb(166, 40, 40);
+        }
+        table tr td.equals{
+            background-color: rgb(10, 199, 136);
+        }
+        table tr td.equals:hover{
+            background-color: rgb(10, 141, 97);
+        }
+    
+    </style>
+</head>
+<body>
+<table class="table">
+
+        <tr>
+            <td id="key" class="calc-screen"colspan="4">
+            </td>
+        </tr>
+        <tr>
+            <td class="keys">7</td>
+            <td class="keys">8</td>
+            <td class="keys">9</td>
+            <td class="keys">del</td>
+        </tr>
+        <tr>
+            <td class="keys">4</td>
+            <td class="keys">5</td>
+            <td class="keys">6</td>
+            <td class="keys">x</td>
+        </tr>
+        <tr>
+            <td class="keys">1</td>
+            <td class="keys">2</td>
+            <td class="keys">3</td>
+            <td class="keys">/</td>
+        </tr>
+        <tr>
+            <td class="keys">.</td>
+            <td class="keys">0</td>
+            <td class="keys">+</td>
+            <td class="keys">-</td>
+        </tr>
+        <tr>
+            <td class="clear keys" colspan="2">C</td>
+            <td class="equals keys" colspan="2">=</td>
+        </tr>
+    </table>
+
+    <script>
+            let screen = document.querySelectorAll(".calc-screen");
+        let btns = document.querySelectorAll(".keys");
+        const signs = ['+', '-', '*', '/', '.', '^']
+
+        for (let i = 0; i< btns.length; i++){
+            btns[i].onclick = function (a){
+                const screen = document.querySelector(".calc-screen")
+                const inputValue = screen.innerHTML;
+                const btnValue = this.innerHTML;
+                console.log(btnValue);
+
+                if (btnValue === 'C'){
+                    screen.innerHTML = '';
+                }else if (btnValue === '='){
+                    screen.innerHTML = eval(inputValue);
+                }else (screen.innerHTML += btnValue)
+            }
+        }
+    </script>
+</body>
+</html>

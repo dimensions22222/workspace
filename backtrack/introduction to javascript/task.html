@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign up</title>
+</head>
+<body>
+    <h2>Login to Shoplex</h2>
+    <form action = "#" id="user_input">
+        <label for ="firstname">FirstName:</label>
+        <input type="text" name="firstname" id="firstname">
+        <label for ="lastname">LastName:</label>
+        <input type="text" name="lastname" id="lastname">
+        <label for ="email">email:</label>
+        <input type="email" name="email" id="email">
+        <label for ="password">Password:</label>
+        <input type="password" name="password" id="password">
+        <button type="submit">Login</button>
+    </form>
+
+    <h3>Submitted Information</h3>
+    <p id="output"></p>
+
+    <script>
+        // Lets get the necessary tags
+        const form = document.getElementById('user_input');
+        const output = document.getElementById('output');
+
+        form.addEventListener('submit', (event)=>{
+            event.preventDefault();
+            // Variables to store user input
+            const firstname = document.getElementById('firstname').value;
+            const lastname = document.getElementById('lastname').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            output.innerHTML = `Welcome back: ${firstname} LastName: ${lastname} <br>
+            Your email address is: ${email}`
+        })
+
+        // JavaScript Objects
+        names =['David', 'Emma', 'Emmanuella', 'Chidera']
+        names = {
+            'name': 'Chidera',
+            'age': 24,
+            'occupation': 'Student',
+            'greetings': ()=> {
+                console.log(`Good day Mr. ${this.names.name}, you are ${this.names.age} old and your occupation is ${this.names.occupation}`)
+            }
+        }
+
+        names.greetings()
+
+        // Create an object called favourite_car
+        // The object should have the following properties
+        // brand, color, price, and a function called
+        // discount, which calculates 10% discount on that car.
+
+        favourite_car = {
+            'brand' : 'Toyota',
+            'color' : 'White',
+            'price' : 150000,
+            'discount' : ()=> {
+                console.log( `Get a 10% discount and pay $ ${10/100 * this.favourite_car.price}`)
+            }
+        }
+        favourite_car.discount()
+        
+    </script>
+</body>
+</html>

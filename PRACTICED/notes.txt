@@ -1,0 +1,36 @@
+general icon titlebar
+<link rel="icon" herf="image.png" type="image/png">
+
+apple devices
+<link rel="apple-touch-icon" herf="image.png">
+
+
+NOTE-----
+--------------------------------------------------------------------------------------------------------
+use;Paste item
+    align/justify item/content
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gradient Text</title>
+  <style>
+    .gradient-text {
+      font-size: 60px;
+      font-weight: bold;
+      background: linear-gradient(to right, #ff6a00, #ee0979);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      /* For Firefox */
+      background-clip: text;
+      color: transparent;
+    }
+  </style>
+</head>
+<body>
+  <h1 class="gradient-text">Gradient Text Example</h1>
+</body>
+</html>
